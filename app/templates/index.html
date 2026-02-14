@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+<h3>Incidents</h3>
+<a href="{{ url_for('main.create') }}" class="btn btn-primary">Create Incident</a>
+</div>
+<table class="table table-bordered">
+<thead>
+<tr><th>ID</th><th>Title</th><th>Status</th><th>Actions</th></tr>
+</thead>
+<tbody>
+{% for i in incidents %}
+<tr>
+<td>{{ i.id }}</td>
+<td>{{ i.title }}</td>
+<td>{% if i.status == 'OPEN' %}
+<span class="badge bg-warning text-dark">OPEN</span>
+{% else %}
+<span class="badge bg-success">RESOLVED</span>
+{% endif %}</td>
+<td>
+<a href="{{ url_for('main.edit', id=i.id) }}" class="btn btn-sm btn-info">Edit</a>
+<a href="{{ url_for('main.resolve', id=i.id) }}" class="btn btn-sm btn-success">Resolve</a>
+<a href="{{ url_for('main.delete', id=i.id) }}" class="btn btn-sm btn-danger">Delete</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}
